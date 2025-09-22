@@ -13,6 +13,8 @@ import { useRobot } from './components/Robot/use-robots';
 
 export const TIME_INIT = 1500;
 
+type GameStatus = 'playing' | 'won' | 'lost' | 'stopped';
+
 const ballRadius = 20;
 const holeRadius = ballRadius * 1.3;
 const robotRadius = ballRadius * 0.5;
@@ -21,9 +23,7 @@ const friction = 1.1;
 
 export default function App() {
   const [canvasSize, setCanvasSize] = useState<Size>({ width: 0, height: 0 });
-  const [ballStatus, setBallStatus] = useState<
-    'playing' | 'won' | 'lost' | 'stopped'
-  >('playing');
+  const [ballStatus, setBallStatus] = useState<GameStatus>('playing');
   const [subscription, setSubscription] = useState<null | {
     remove: () => void;
   }>(null);
@@ -31,14 +31,14 @@ export default function App() {
   const {
     position: ballPosition,
     initBall,
-    moveBall,
+    moveBall
   } = useBall(ballRadius, mass, friction, canvasSize);
   const { initHole, position: holePosition } = useHole(holeRadius, canvasSize);
   const {
     intRobot,
     moveRobot,
     removeRobot,
-    position: robotPosition,
+    position: robotPosition
   } = useRobot(canvasSize);
 
   Accelerometer.setUpdateInterval(10);
@@ -59,7 +59,7 @@ export default function App() {
     );
   };
 
-  const _unsubscribe = (status: 'playing' | 'won' | 'lost' | 'stopped') => {
+  const _unsubscribe = (status: GameStatus) => {
     subscription?.remove();
     setSubscription(null);
     setBallStatus(status);
@@ -104,7 +104,7 @@ export default function App() {
           { x: holePosition.x + 50, y: holePosition.y + 50 },
           { x: holePosition.x - 50, y: holePosition.y - 50 },
           { x: holePosition.x + 50, y: holePosition.y - 50 },
-          { x: holePosition.x - 50, y: holePosition.y + 50 },
+          { x: holePosition.x - 50, y: holePosition.y + 50 }
         ],
         ['up', 'down', 'left', 'right']
       );
@@ -172,27 +172,27 @@ const styles = StyleSheet.create({
   container: {
     flex: 0.2,
     justifyContent: 'center',
-    paddingHorizontal: 20,
+    paddingHorizontal: 20
   },
   text: {
     textAlign: 'center',
-    fontSize: 30,
+    fontSize: 30
   },
   buttonContainer: {
     flexDirection: 'row',
     alignItems: 'stretch',
-    marginTop: 15,
+    marginTop: 15
   },
   button: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: '#eee',
-    padding: 10,
+    padding: 10
   },
   middleButton: {
     borderLeftWidth: 1,
     borderRightWidth: 1,
-    borderColor: '#ccc',
-  },
+    borderColor: '#ccc'
+  }
 });

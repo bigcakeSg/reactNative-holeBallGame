@@ -16,7 +16,7 @@ export const useBall = (
     setSpeed({ x: 0, y: 0 });
     setPosition({
       x: canvasSize.width / 2,
-      y: canvasSize.height / 2,
+      y: canvasSize.height / 2
     });
   };
 
@@ -26,7 +26,7 @@ export const useBall = (
 
       const newSpeed = {
         x: (prevSpeed.x + mass * accelerometerData.x) / friction,
-        y: (prevSpeed.y + mass * accelerometerData.y) / friction,
+        y: (prevSpeed.y + mass * accelerometerData.y) / friction
       };
 
       setPosition((prevPosition) => {
@@ -34,7 +34,7 @@ export const useBall = (
 
         const newPos = {
           x: prevPosition.x - newSpeed.x,
-          y: prevPosition.y + newSpeed.y,
+          y: prevPosition.y + newSpeed.y
         };
 
         if (canvasSize.width && canvasSize.height) {
@@ -67,6 +67,6 @@ export const useBall = (
     position,
     speed,
     initBall,
-    moveBall,
+    moveBall
   };
 };

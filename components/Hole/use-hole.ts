@@ -7,7 +7,7 @@ export const useHole = (radius: number, canvasSize: Size) => {
   const initHole = () => {
     const newHolePosition = {
       x: Math.random() * (canvasSize.width - radius * 2) + radius,
-      y: Math.random() * (canvasSize.height - radius * 2) + radius,
+      y: Math.random() * (canvasSize.height - radius * 2) + radius
     };
 
     setposition(newHolePosition);

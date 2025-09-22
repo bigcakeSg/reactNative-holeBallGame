@@ -12,7 +12,7 @@ interface BallProps {
 export default function Ball({
   position,
   radius,
-  status,
+  status
 }: Readonly<BallProps>) {
   const r = useSharedValue(radius * 10);
   const c = useSharedValue('#000000ff');
